@@ -4,3 +4,13 @@ Welcome to the PowerShell-Get-o365-GroupMembers wiki!
 I needed to bulk load users into the default membership group for a SharePoint environment but was unable to determine who owned the list of people to be added. However, I did know that we had several distribution groups defined. "SWEET!"... or so I thought. Unfortunately, getting the individual names/emails out of multiple distribution groups (using Outlook 2016) was... let's go with: tedious. 
 
 Provided you have the authority to do so, using this script will allow you to query your o365 distribution group(s) and retrieve relevant user information in a CSV file. The email addresses can then be bulk added via the web or SharePoint Designer. FYI: When entering multiple users you have to separate them with a semicolon and place them on the same line. 
+
+# Windows Execution Policy
+Windows PowerShell execution policies let you determine the conditions under which Windows PowerShell loads configuration files and runs scripts.
+
+You can set an execution policy for the local computer, for the current user, or for a particular session. You can also use a Group Policy setting to set execution policy for computers and users. The execution policy helps users to set basic rules and prevents them from violating them unintentionally.
+
+You can read more on Microsoft PowerShell execution policies on the Microsoft [about_Execution_Policies](https://technet.microsoft.com/en-us/library/hh847748.aspx) page. 
+
+The minimum requirement is to scope the execution policy so that it only affects the current session (the current Windows PowerShell process). You can do so like this:
+`Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process`
