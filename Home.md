@@ -13,4 +13,5 @@ You can set an execution policy for the local computer, for the current user, or
 You can read more on Microsoft PowerShell execution policies on the Microsoft [about_Execution_Policies](https://technet.microsoft.com/en-us/library/hh847748.aspx) page. 
 
 The minimum requirement is to scope the execution policy so that it only affects the current session (the current Windows PowerShell process). You can do so like this:
+
 `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process`
